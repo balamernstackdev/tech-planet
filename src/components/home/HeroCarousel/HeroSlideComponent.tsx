@@ -23,9 +23,12 @@ export const HeroSlideComponent = memo(function HeroSlideComponent({
   isFirst,
 }: HeroSlideComponentProps) {
   const desktopSrc = resolveAssetUrl(slide.image);
-  const mobileSrc = resolveAssetUrl(slide.mobileImage || slide.image);
+  const hasDedicatedMobileImage = Boolean(
+    slide.mobileImage && slide.mobileImage.trim() !== '' && slide.mobileImage !== slide.image
+  );
+  const mobileSrc = hasDedicatedMobileImage ? resolveAssetUrl(slide.mobileImage) : '';
   const desktopWebp = getLocalWebpUrl(desktopSrc);
-  const mobileWebp = getLocalWebpUrl(mobileSrc);
+  const mobileWebp = mobileSrc ? getLocalWebpUrl(mobileSrc) : null;
 
   const href = slide.ctaUrl?.trim() || '/products';
   const isExternalLink = /^https?:\/\//i.test(href);
@@ -54,9 +57,13 @@ export const HeroSlideComponent = memo(function HeroSlideComponent({
     </picture>
   );
 
+  const aspectClasses = hasDedicatedMobileImage
+    ? 'aspect-[4/3] sm:aspect-[16/7] md:aspect-[16/5]'
+    : 'aspect-[16/5]';
+
   return (
     <div
-      className={`w-full aspect-[4/3] sm:aspect-[16/7] md:aspect-[16/5] max-h-[600px] overflow-hidden bg-slate-100 transition-opacity duration-500 ease-out motion-reduce:transition-none ${
+      className={`w-full ${aspectClasses} max-h-[600px] overflow-hidden bg-[#07132f] transition-opacity duration-500 ease-out motion-reduce:transition-none ${
         isActive
           ? 'relative opacity-100 z-10'
           : 'absolute inset-0 opacity-0 z-0 pointer-events-none select-none'

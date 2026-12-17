@@ -164,9 +164,9 @@ export function HeroCarousel({
   }, [handleNext, handlePrev]);
 
   return (
-    <div className="w-full max-w-[1400px] mx-auto px-4 md:px-8 pt-4 md:pt-5">
+    <div className="w-full max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 pt-3 sm:pt-4">
       <section
-        className="relative w-full rounded-2xl overflow-hidden focus:outline-none"
+        className="relative w-full rounded-xl sm:rounded-2xl overflow-hidden shadow-sm focus:outline-none"
         aria-roledescription="carousel"
         aria-label="Featured Tech Planet Promotions"
         tabIndex={0}
