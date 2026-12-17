@@ -1,10 +1,11 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const API_BASE_URL =
+  import.meta.env.VITE_API_BASE_URL || 'https://api-tech-planet.onrender.com/api/v1';
 
 function getServerOrigin(): string {
   try {
     return new URL(API_BASE_URL).origin;
   } catch {
-    return 'http://localhost:5000';
+    return 'https://api-tech-planet.onrender.com';
   }
 }
 

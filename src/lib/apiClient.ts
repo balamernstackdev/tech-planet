@@ -2,7 +2,9 @@ import axios, { AxiosError } from 'axios';
 import type { InternalAxiosRequestConfig } from 'axios';
 import { useAuthStore } from '../store/authStore';
 
-const baseURL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api/v1';
+const rawBaseUrl =
+  import.meta.env.VITE_API_BASE_URL || 'https://api-tech-planet.onrender.com/api/v1';
+const baseURL = rawBaseUrl.replace(/\/+$/, '');
 
 // Paths that must never trigger a refresh loop
 const NO_REFRESH_URLS = ['/auth/login', '/auth/register', '/auth/refresh', '/auth/logout'];
